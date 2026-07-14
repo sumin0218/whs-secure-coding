@@ -1,0 +1,30 @@
+# Node / React
+node_modules/
+whs-secure-coding-web/build/
+whs-secure-coding-web/dist/
+npm-debug.log*
+yarn-error.log*
+
+# Java / Spring
+whs-secure-coding-server/target/
+whs-secure-coding-server/build/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker/volumes/
