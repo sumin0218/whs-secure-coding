@@ -33,6 +33,7 @@ services:
       DB_NAME: ${POSTGRES_DB:-whs_secure_coding}
       DB_USER: ${POSTGRES_USER:-whs}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-whs1234}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-please-override-in-env-file-minimum-32-bytes}
     depends_on:
       db:
         condition: service_healthy

@@ -15,6 +15,7 @@ whs-secure-coding-server/build/
 # IDE
 .idea/
 .vscode/
+.claude/
 *.iml
 
 # Env / secrets

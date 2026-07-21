@@ -13,5 +13,11 @@ spring:
       hibernate:
         format_sql: true
 
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-please-override-in-env-file-minimum-32-bytes}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+
 server:
   port: 8080
