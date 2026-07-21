@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: SecureCodingServer
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:whs_secure_coding}
+    username: ${DB_USER:whs}
+    password: ${DB_PASSWORD:whs1234}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080

@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: whs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-whs_secure_coding}
+      POSTGRES_USER: ${POSTGRES_USER:-whs}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-whs1234}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-whs} -d ${POSTGRES_DB:-whs_secure_coding}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: whs-backend
+    working_dir: /app
+    command: mvn spring-boot:run
+    volumes:
+      - ./whs-secure-coding-server:/app
+      - maven-repo:/root/.m2
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-whs_secure_coding}
+      DB_USER: ${POSTGRES_USER:-whs}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-whs1234}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  maven-repo:
