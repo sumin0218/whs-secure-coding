@@ -10,8 +10,8 @@
   - Refresh Token: 만료 14일, `HttpOnly + Secure + SameSite=Strict` 쿠키로 저장, 서버 DB에 저장된 토큰과 대조(탈취/재사용 탐지 및 즉시 폐기 가능)
   - 모든 API 요청은 `Authorization: Bearer <accessToken>` 헤더로 인증
 - **채팅**: STOMP over WebSocket
-  - `CONNECT` 시 STOMP 헤더의 JWT를 `ChannelInterceptor`에서 검증 (익명 연결 차단)
-  - 전체 채팅: 고정 토픽 `/topic/rooms/global`
+  - WebSocket 핸드셰이크(`/ws?token=...`) 단계에서 `HandshakeInterceptor`가 JWT를 검증 — 브라우저 WebSocket API가 커스텀 헤더를 지원하지 않아 쿼리 파라미터로 전달, 실패 시 업그레이드 전에 HTTP 401로 즉시 차단. 이후 STOMP `CONNECT`의 `ChannelInterceptor`는 핸드셰이크에서 검증된 사용자 정보만 신뢰
+  - 전체 채팅: 앱 시작 시 자동 생성되는 GLOBAL `ChatRoom` 1개, 다른 방과 동일하게 `/topic/rooms/{roomId}`로 주소 지정 (모든 인증 사용자가 접근 가능)
   - 1:1 채팅: 유저쌍마다 생성되는 `ChatRoom`에 대해 `/topic/rooms/{roomId}` (당사자만 SUBSCRIBE 허용하도록 인터셉터에서 참여자 검증)
 - **권한 체계**: `Role { USER, ADMIN }` 기반 RBAC + 리소스 소유자 검증(본인 상품/채팅/포인트만 접근)
 
