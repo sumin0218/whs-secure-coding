@@ -24,6 +24,9 @@ app:
     refresh-token-ttl: 14d
   upload:
     dir: ${UPLOAD_DIR:./uploads}
+  admin:
+    username: ${ADMIN_USERNAME:}
+    password: ${ADMIN_PASSWORD:}
 
 server:
   port: 8080
