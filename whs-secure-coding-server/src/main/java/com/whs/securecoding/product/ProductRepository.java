@@ -13,7 +13,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("""
             select p from Product p
             where p.status = :status
-              and (:keyword is null or lower(p.name) like lower(concat('%', :keyword, '%')))
+              and (:keyword is null or lower(p.name) like lower(concat('%', cast(:keyword as string), '%')))
               and (:minPrice is null or p.price >= :minPrice)
               and (:maxPrice is null or p.price <= :maxPrice)
             """)
@@ -22,4 +22,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
                           @Param("minPrice") Integer minPrice,
                           @Param("maxPrice") Integer maxPrice,
                           Pageable pageable);
+
+    @Query("""
+            select p from Product p
+            where (:keyword is null or lower(p.name) like lower(concat('%', cast(:keyword as string), '%')))
+            """)
+    Page<Product> searchAnyStatus(@Param("keyword") String keyword, Pageable pageable);
 }

@@ -2,6 +2,9 @@ package com.whs.securecoding.auth;
 
 import com.whs.securecoding.auth.dto.LoginRequest;
 import com.whs.securecoding.auth.dto.SignupRequest;
+import com.whs.securecoding.point.PointTransaction;
+import com.whs.securecoding.point.PointTransactionRepository;
+import com.whs.securecoding.point.PointTransactionType;
 import com.whs.securecoding.security.JwtProperties;
 import com.whs.securecoding.security.JwtTokenProvider;
 import com.whs.securecoding.user.User;
@@ -30,6 +33,7 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
+    private final PointTransactionRepository pointTransactionRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final JwtProperties jwtProperties;
@@ -37,11 +41,13 @@ public class AuthService {
 
     public AuthService(UserRepository userRepository,
                         RefreshTokenRepository refreshTokenRepository,
+                        PointTransactionRepository pointTransactionRepository,
                         PasswordEncoder passwordEncoder,
                         JwtTokenProvider jwtTokenProvider,
                         JwtProperties jwtProperties) {
         this.userRepository = userRepository;
         this.refreshTokenRepository = refreshTokenRepository;
+        this.pointTransactionRepository = pointTransactionRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtTokenProvider = jwtTokenProvider;
         this.jwtProperties = jwtProperties;
@@ -62,7 +68,16 @@ public class AuthService {
                 .status(UserStatus.ACTIVE)
                 .failedLoginAttempts(0)
                 .build();
-        return userRepository.save(user);
+        user = userRepository.save(user);
+
+        pointTransactionRepository.save(PointTransaction.builder()
+                .type(PointTransactionType.SIGNUP_GRANT)
+                .toUserId(user.getId())
+                .amount(SIGNUP_GRANT_POINTS)
+                .balanceAfter(user.getPoints())
+                .build());
+
+        return user;
     }
 
     // noRollbackFor: 로그인 실패 시에도 실패 횟수 증가분은 커밋되어야 잠금 정책이 동작한다.
