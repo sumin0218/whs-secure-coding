@@ -25,6 +25,7 @@ services:
     volumes:
       - ./whs-secure-coding-server:/app
       - maven-repo:/root/.m2
+      - uploads-data:/app/uploads
     ports:
       - "8080:8080"
     environment:
@@ -34,6 +35,7 @@ services:
       DB_USER: ${POSTGRES_USER:-whs}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-whs1234}
       JWT_SECRET: ${JWT_SECRET:-dev-only-secret-please-override-in-env-file-minimum-32-bytes}
+      UPLOAD_DIR: /app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -41,3 +43,4 @@ services:
 volumes:
   db-data:
   maven-repo:
+  uploads-data:

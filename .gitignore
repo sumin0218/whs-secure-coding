@@ -8,6 +8,7 @@ yarn-error.log*
 # Java / Spring
 whs-secure-coding-server/target/
 whs-secure-coding-server/build/
+whs-secure-coding-server/uploads/
 *.class
 *.jar
 !.mvn/wrapper/maven-wrapper.jar

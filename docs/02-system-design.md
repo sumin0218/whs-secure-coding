@@ -134,6 +134,7 @@ erDiagram
 | PATCH | /api/products/{id} | 수정 (소유자만) | USER(owner) |
 | DELETE | /api/products/{id} | 삭제 (소유자만) | USER(owner) |
 | GET | /api/users/me/products | 내 상품 목록 | USER |
+| POST | /api/products/images | 상품 이미지 업로드 (jpg/png/webp, 5MB 이하) | USER |
 
 ### FR-3 채팅
 | Method/Type | Endpoint | 설명 | 인증 |
