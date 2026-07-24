@@ -3,7 +3,7 @@
 시큐어코딩 실습 과제: 중고거래 플랫폼
 
 ## 기술 스택
-- Frontend: React (`whs-secure-coding-web`)
+- Frontend: React + Vite (`whs-secure-coding-web`)
 - Backend: Spring Boot (`whs-secure-coding-server`)
 - DB: PostgreSQL (Docker)
 
@@ -35,10 +35,15 @@ docker compose up
 ### 프론트엔드 실행
 ```
 cd whs-secure-coding-web
+cp .env.example .env   # 필요 시 VITE_API_BASE_URL 수정
 npm install
-npm start
+npm run dev
 ```
+- http://localhost:5173 에서 접속
+- 백엔드 `SecurityConfig`의 CORS 허용 origin 기본값이 `http://localhost:5173`이라 포트를 바꾸면 `CORS_ALLOWED_ORIGIN` 환경변수도 같이 맞춰야 한다.
+- 관리자 계정: `.env`에 `ADMIN_USERNAME`/`ADMIN_PASSWORD`를 설정하면 백엔드 최초 기동 시 자동 생성된다.
 
 ## 문서
 - [요구사항 분석](docs/01-requirements-analysis.md)
 - [시스템 설계](docs/02-system-design.md)
+- [개발 보고서(초안)](docs/03-implementation-report.md)

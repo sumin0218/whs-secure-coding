@@ -30,3 +30,6 @@ Thumbs.db
 
 # Docker
 docker/volumes/
+
+# 제출용 최종 보고서 (개인정보 포함, 저장소에는 커밋하지 않음)
+/\[WHS\]\[secure-coding\]\[20반\]손수민\(9356\).md
